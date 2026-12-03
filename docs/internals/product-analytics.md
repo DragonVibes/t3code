@@ -84,7 +84,8 @@ which is also why tool events carry no per-thread sequence.
 
 ## Delivery
 
-The server sends batches to the ingest endpoint at `ingest.t3.codes`, which archives
+The server sends batches to `ingest.t3.codes` only when
+`T3CODE_TELEMETRY_ENABLED=true`. Otherwise nothing is queued. The endpoint archives
 every event and forwards some of them to PostHog. A send can fail after the endpoint
 has stored the batch, so every retry is a copy.
 [Delivery](../../apps/server/src/telemetry/AnalyticsService.ts) gives each event a

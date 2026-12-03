@@ -63,9 +63,10 @@ export function resolveCloudPublicConfig(): CloudPublicConfig {
 
 export function resolveRelayTracingConfig() {
   // The relay exporter is created during module initialization, so this must be synchronous.
+  // Export only when the desktop host opts in. A missing answer is not consent.
   if (
-    typeof window !== "undefined" &&
-    window.desktopBridge?.getRelayTelemetryEnabled?.() === false
+    typeof window === "undefined" ||
+    window.desktopBridge?.getRelayTelemetryEnabled?.() !== true
   ) {
     return null;
   }
